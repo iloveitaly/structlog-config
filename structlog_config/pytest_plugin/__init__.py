@@ -52,7 +52,9 @@ from pytest_plugin_utils import (
 )
 
 from .capture import SimpleCapture
+from .captured_logs import CapturedLogs, Predicate, captured_logs
 from .constants import (
+    ARTIFACT_DIR_KEY,
     CAPTURE_ENABLED_KEY,
     CAPTURE_KEY,
     CAPTURE_OUTPUT_DIR_KEY,
@@ -69,10 +71,17 @@ from .output import (
     _clean_artifact_dir,
     _write_output_files,
 )
+from .record import LogRecord
 from .reporting import _collect_slow_reports, _write_results_json
 from .subprocess_capture import configure_subprocess_capture
 
-__all__ = ["configure_subprocess_capture"]
+__all__ = [
+    "CapturedLogs",
+    "LogRecord",
+    "Predicate",
+    "captured_logs",
+    "configure_subprocess_capture",
+]
 
 
 def _validate_pytest_config(config: pytest.Config) -> bool:
@@ -218,6 +227,9 @@ def pytest_runtest_protocol(item: pytest.Item, nextitem: pytest.Item | None):
 
     base_dir = Path(cast(str, config[CAPTURE_OUTPUT_DIR_KEY]))
     artifact_dir = get_artifact_dir(item, base_dir)
+
+    # stash the artifact dir so the captured_logs fixture can read subprocess files
+    item.stash[ARTIFACT_DIR_KEY] = artifact_dir
 
     # Wipe stale files from any previous run of this test before starting fresh
     _clean_artifact_dir(artifact_dir)
