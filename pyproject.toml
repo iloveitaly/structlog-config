@@ -16,6 +16,7 @@ dependencies = [
     "orjson>=3.10.15",
     "structlog>=25.2.0",
     "pytest-plugin-utils>=0.1.1",
+    "pydantic>=2.12.5",
 ]
 urls = { "Repository" = "https://github.com/iloveitaly/structlog-config", "Documentation" = "https://iloveitaly.github.io/structlog-config/" }
 authors = [{ name = "Michael Bianco", email = "mike@mikebian.co" }]
