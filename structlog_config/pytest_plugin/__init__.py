@@ -52,7 +52,7 @@ from pytest_plugin_utils import (
 )
 
 from .capture import SimpleCapture
-from .captured_logs import CapturedLogs, captured_logs
+from .captured_logs import CapturedLogs, Predicate, captured_logs
 from .constants import (
     ARTIFACT_DIR_KEY,
     CAPTURE_ENABLED_KEY,
@@ -71,10 +71,17 @@ from .output import (
     _clean_artifact_dir,
     _write_output_files,
 )
+from .record import LogRecord
 from .reporting import _collect_slow_reports, _write_results_json
 from .subprocess_capture import configure_subprocess_capture
 
-__all__ = ["captured_logs", "configure_subprocess_capture", "CapturedLogs"]
+__all__ = [
+    "CapturedLogs",
+    "LogRecord",
+    "Predicate",
+    "captured_logs",
+    "configure_subprocess_capture",
+]
 
 
 def _validate_pytest_config(config: pytest.Config) -> bool:

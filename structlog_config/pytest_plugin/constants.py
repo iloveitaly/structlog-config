@@ -1,16 +1,17 @@
 import re
-from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
 import structlog
 from pytest_plugin_utils import set_pytest_option
+from pydantic import BaseModel
 
 logger = structlog.get_logger(logger_name="structlog_config.pytest")
 
 
-@dataclass
-class CapturedTestFailure:
+class CapturedTestFailure(BaseModel):
+    "Describe a failed test and the files containing its captured output"
+
     nodeid: str
     # source file path from the innermost traceback entry
     file: str
@@ -51,7 +52,10 @@ CAPTURE_OUTPUT_DIR_KEY = "output_dir"
 CAPTURE_PERSIST_ALL_KEY = "persist_all"
 "Key in the CAPTURE_KEY stash dict that controls whether passing test artifacts are kept."
 
-_ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*m")
+ARTIFACT_DIR_KEY = pytest.StashKey[Path | None]()
+"Stash key for the per-test artifact directory set during pytest_runtest_protocol"
+
+_ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*m", re.VERBOSE)
 
 
 def _strip_ansi(text: str) -> str:

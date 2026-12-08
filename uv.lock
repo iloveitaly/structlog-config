@@ -1472,6 +1472,7 @@ version = "0.15.0"
 source = { editable = "." }
 dependencies = [
     { name = "orjson" },
+    { name = "pydantic" },
     { name = "pytest-plugin-utils" },
     { name = "structlog" },
 ]
@@ -1520,6 +1521,7 @@ requires-dist = [
     { name = "fastapi", marker = "extra == 'fastapi'" },
     { name = "fastapi-ipware", marker = "extra == 'fastapi'", specifier = ">=0.1.0" },
     { name = "orjson", specifier = ">=3.10.15" },
+    { name = "pydantic", specifier = ">=2.12.5" },
     { name = "pytest-plugin-utils", specifier = ">=0.1.1" },
     { name = "starlette-context", marker = "extra == 'fastapi'" },
     { name = "structlog", specifier = ">=25.2.0" },
