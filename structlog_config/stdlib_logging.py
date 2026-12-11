@@ -286,6 +286,8 @@ def redirect_stdlib_loggers(
                 "INFO": "WARNING",
             }
         },
+        # dbos._logger.init_logger attaches its own console StreamHandler unless "dbos" already has a handler
+        "dbos": {},
     }
     """
     These loggers either:
