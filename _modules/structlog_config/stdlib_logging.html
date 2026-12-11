@@ -432,91 +432,93 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="286">                <span class="s2">"INFO"</span><span class="p">:</span> <span class="s2">"WARNING"</span><span class="p">,</span>
 </span><span data-line="287">            <span class="p">}</span>
 </span><span data-line="288">        <span class="p">},</span>
-</span><span data-line="289">    <span class="p">}</span>
-</span><span data-line="290"><span class="w">    </span><span class="sd">"""</span>
-</span><span data-line="291"><span class="sd">    These loggers either:</span>
-</span><span data-line="292">
-</span><span data-line="293"><span class="sd">    1. Are way too chatty by default</span>
-</span><span data-line="294"><span class="sd">    2. Setup before our logging is initialized</span>
-</span><span data-line="295">
-</span><span data-line="296"><span class="sd">    This configuration allows us to easily override configuration of various loggers as we add additional complexity</span>
-</span><span data-line="297"><span class="sd">    to the application. The levels map allows us to define specific level mutations based on the current level configuration</span>
-</span><span data-line="298"><span class="sd">    for a set of standard loggers.</span>
-</span><span data-line="299"><span class="sd">    """</span>
-</span><span data-line="300">
-</span><span data-line="301">    <span class="c1"># TODO do we need this? could be AI slop</span>
+</span><span data-line="289">        <span class="c1"># dbos._logger.init_logger attaches its own console StreamHandler unless "dbos" already has a handler</span>
+</span><span data-line="290">        <span class="s2">"dbos"</span><span class="p">:</span> <span class="p">{},</span>
+</span><span data-line="291">    <span class="p">}</span>
+</span><span data-line="292"><span class="w">    </span><span class="sd">"""</span>
+</span><span data-line="293"><span class="sd">    These loggers either:</span>
+</span><span data-line="294">
+</span><span data-line="295"><span class="sd">    1. Are way too chatty by default</span>
+</span><span data-line="296"><span class="sd">    2. Setup before our logging is initialized</span>
+</span><span data-line="297">
+</span><span data-line="298"><span class="sd">    This configuration allows us to easily override configuration of various loggers as we add additional complexity</span>
+</span><span data-line="299"><span class="sd">    to the application. The levels map allows us to define specific level mutations based on the current level configuration</span>
+</span><span data-line="300"><span class="sd">    for a set of standard loggers.</span>
+</span><span data-line="301"><span class="sd">    """</span>
 </span><span data-line="302">
-</span><span data-line="303">    <span class="k">if</span> <span class="ow">not</span> <span class="n">PYTHONASYNCIODEBUG</span><span class="p">:</span>
-</span><span data-line="304">        <span class="n">std_logging_configuration</span><span class="p">[</span><span class="s2">"asyncio"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"level"</span><span class="p">:</span> <span class="s2">"WARNING"</span><span class="p">}</span>
-</span><span data-line="305">
-</span><span data-line="306">    <span class="n">environment_logger_config</span> <span class="o">=</span> <span class="n">get_custom_logger_config</span><span class="p">()</span>
+</span><span data-line="303">    <span class="c1"># TODO do we need this? could be AI slop</span>
+</span><span data-line="304">
+</span><span data-line="305">    <span class="k">if</span> <span class="ow">not</span> <span class="n">PYTHONASYNCIODEBUG</span><span class="p">:</span>
+</span><span data-line="306">        <span class="n">std_logging_configuration</span><span class="p">[</span><span class="s2">"asyncio"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"level"</span><span class="p">:</span> <span class="s2">"WARNING"</span><span class="p">}</span>
 </span><span data-line="307">
-</span><span data-line="308">    <span class="c1"># now, let's handle some loggers that are probably already initialized with a handler</span>
-</span><span data-line="309">    <span class="k">for</span> <span class="n">logger_name</span><span class="p">,</span> <span class="n">logger_config</span> <span class="ow">in</span> <span class="n">std_logging_configuration</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-</span><span data-line="310">        <span class="n">level_override</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span data-line="311">
-</span><span data-line="312">        <span class="c1"># if we have a level override, use that</span>
-</span><span data-line="313">        <span class="k">if</span> <span class="s2">"level"</span> <span class="ow">in</span> <span class="n">logger_config</span><span class="p">:</span>
-</span><span data-line="314">            <span class="n">level_override</span> <span class="o">=</span> <span class="n">logger_config</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span>
-</span><span data-line="315">            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">level_override</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span> <span class="p">(</span>
-</span><span data-line="316">                <span class="sa">f</span><span class="s2">"Expected level override for </span><span class="si">{</span><span class="n">logger_name</span><span class="si">}</span><span class="s2"> to be a string, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">level_override</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-</span><span data-line="317">            <span class="p">)</span>
-</span><span data-line="318">        <span class="c1"># Check if we have a level mapping for the current log level</span>
-</span><span data-line="319">        <span class="k">elif</span> <span class="s2">"levels"</span> <span class="ow">in</span> <span class="n">logger_config</span> <span class="ow">and</span> <span class="n">global_log_level</span> <span class="ow">in</span> <span class="n">logger_config</span><span class="p">[</span><span class="s2">"levels"</span><span class="p">]:</span>
-</span><span data-line="320">            <span class="n">level_override</span> <span class="o">=</span> <span class="n">logger_config</span><span class="p">[</span><span class="s2">"levels"</span><span class="p">][</span><span class="n">global_log_level</span><span class="p">]</span>
-</span><span data-line="321">
-</span><span data-line="322">        <span class="c1"># if a static override exists, only use it if it is lower than the global log level</span>
-</span><span data-line="323">        <span class="k">if</span> <span class="n">level_override</span> <span class="ow">and</span> <span class="p">(</span>
-</span><span data-line="324">            <span class="n">compare_log_levels</span><span class="p">(</span>
-</span><span data-line="325">                <span class="n">level_override</span><span class="p">,</span>
-</span><span data-line="326">                <span class="n">global_log_level</span><span class="p">,</span>
-</span><span data-line="327">            <span class="p">)</span>
-</span><span data-line="328">            <span class="o">&lt;</span> <span class="mi">0</span>
-</span><span data-line="329">        <span class="p">):</span>
-</span><span data-line="330">            <span class="n">level_override</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span data-line="331">
-</span><span data-line="332">        <span class="n">handler_for_logger</span> <span class="o">=</span> <span class="n">default_handler</span>
+</span><span data-line="308">    <span class="n">environment_logger_config</span> <span class="o">=</span> <span class="n">get_custom_logger_config</span><span class="p">()</span>
+</span><span data-line="309">
+</span><span data-line="310">    <span class="c1"># now, let's handle some loggers that are probably already initialized with a handler</span>
+</span><span data-line="311">    <span class="k">for</span> <span class="n">logger_name</span><span class="p">,</span> <span class="n">logger_config</span> <span class="ow">in</span> <span class="n">std_logging_configuration</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span data-line="312">        <span class="n">level_override</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="313">
+</span><span data-line="314">        <span class="c1"># if we have a level override, use that</span>
+</span><span data-line="315">        <span class="k">if</span> <span class="s2">"level"</span> <span class="ow">in</span> <span class="n">logger_config</span><span class="p">:</span>
+</span><span data-line="316">            <span class="n">level_override</span> <span class="o">=</span> <span class="n">logger_config</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span>
+</span><span data-line="317">            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">level_override</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span> <span class="p">(</span>
+</span><span data-line="318">                <span class="sa">f</span><span class="s2">"Expected level override for </span><span class="si">{</span><span class="n">logger_name</span><span class="si">}</span><span class="s2"> to be a string, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">level_override</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+</span><span data-line="319">            <span class="p">)</span>
+</span><span data-line="320">        <span class="c1"># Check if we have a level mapping for the current log level</span>
+</span><span data-line="321">        <span class="k">elif</span> <span class="s2">"levels"</span> <span class="ow">in</span> <span class="n">logger_config</span> <span class="ow">and</span> <span class="n">global_log_level</span> <span class="ow">in</span> <span class="n">logger_config</span><span class="p">[</span><span class="s2">"levels"</span><span class="p">]:</span>
+</span><span data-line="322">            <span class="n">level_override</span> <span class="o">=</span> <span class="n">logger_config</span><span class="p">[</span><span class="s2">"levels"</span><span class="p">][</span><span class="n">global_log_level</span><span class="p">]</span>
+</span><span data-line="323">
+</span><span data-line="324">        <span class="c1"># if a static override exists, only use it if it is lower than the global log level</span>
+</span><span data-line="325">        <span class="k">if</span> <span class="n">level_override</span> <span class="ow">and</span> <span class="p">(</span>
+</span><span data-line="326">            <span class="n">compare_log_levels</span><span class="p">(</span>
+</span><span data-line="327">                <span class="n">level_override</span><span class="p">,</span>
+</span><span data-line="328">                <span class="n">global_log_level</span><span class="p">,</span>
+</span><span data-line="329">            <span class="p">)</span>
+</span><span data-line="330">            <span class="o">&lt;</span> <span class="mi">0</span>
+</span><span data-line="331">        <span class="p">):</span>
+</span><span data-line="332">            <span class="n">level_override</span> <span class="o">=</span> <span class="kc">None</span>
 </span><span data-line="333">
-</span><span data-line="334">        <span class="c1"># Override with environment-specific config if available</span>
-</span><span data-line="335">        <span class="k">if</span> <span class="n">logger_name</span> <span class="ow">in</span> <span class="n">environment_logger_config</span><span class="p">:</span>
-</span><span data-line="336">            <span class="n">env_config</span> <span class="o">=</span> <span class="n">environment_logger_config</span><span class="p">[</span><span class="n">logger_name</span><span class="p">]</span>
-</span><span data-line="337">
-</span><span data-line="338">            <span class="c1"># if we have a custom path, use that instead</span>
-</span><span data-line="339">            <span class="c1"># right now this is the only handler override type we support</span>
-</span><span data-line="340">            <span class="k">if</span> <span class="s2">"path"</span> <span class="ow">in</span> <span class="n">env_config</span><span class="p">:</span>
-</span><span data-line="341">                <span class="n">handler_for_logger</span> <span class="o">=</span> <span class="n">_create_handler</span><span class="p">(</span>
-</span><span data-line="342">                    <span class="n">Path</span><span class="p">(</span><span class="n">env_config</span><span class="p">[</span><span class="s2">"path"</span><span class="p">]),</span> <span class="n">formatter</span><span class="p">,</span> <span class="n">enable_tee</span><span class="o">=</span><span class="n">enable_tee</span>
-</span><span data-line="343">                <span class="p">)</span>
-</span><span data-line="344">
-</span><span data-line="345">            <span class="c1"># if the level is set via dynamic config, always use that</span>
-</span><span data-line="346">            <span class="k">if</span> <span class="s2">"level"</span> <span class="ow">in</span> <span class="n">env_config</span><span class="p">:</span>
-</span><span data-line="347">                <span class="n">level_override</span> <span class="o">=</span> <span class="n">env_config</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span>
-</span><span data-line="348">
-</span><span data-line="349">        <span class="n">reset_stdlib_logger</span><span class="p">(</span>
-</span><span data-line="350">            <span class="n">logger_name</span><span class="p">,</span>
-</span><span data-line="351">            <span class="n">handler_for_logger</span><span class="p">,</span>
-</span><span data-line="352">            <span class="n">level_override</span> <span class="ow">or</span> <span class="n">global_log_level</span><span class="p">,</span>
-</span><span data-line="353">        <span class="p">)</span>
-</span><span data-line="354">
-</span><span data-line="355">    <span class="c1"># Handle any additional loggers defined in environment variables</span>
-</span><span data-line="356">    <span class="k">for</span> <span class="n">logger_name</span><span class="p">,</span> <span class="n">logger_config</span> <span class="ow">in</span> <span class="n">environment_logger_config</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-</span><span data-line="357">        <span class="c1"># skip if already configured via the above loop</span>
-</span><span data-line="358">        <span class="k">if</span> <span class="n">logger_name</span> <span class="ow">in</span> <span class="n">std_logging_configuration</span><span class="p">:</span>
-</span><span data-line="359">            <span class="k">continue</span>
-</span><span data-line="360">
-</span><span data-line="361">        <span class="n">handler_for_logger</span> <span class="o">=</span> <span class="n">default_handler</span>
+</span><span data-line="334">        <span class="n">handler_for_logger</span> <span class="o">=</span> <span class="n">default_handler</span>
+</span><span data-line="335">
+</span><span data-line="336">        <span class="c1"># Override with environment-specific config if available</span>
+</span><span data-line="337">        <span class="k">if</span> <span class="n">logger_name</span> <span class="ow">in</span> <span class="n">environment_logger_config</span><span class="p">:</span>
+</span><span data-line="338">            <span class="n">env_config</span> <span class="o">=</span> <span class="n">environment_logger_config</span><span class="p">[</span><span class="n">logger_name</span><span class="p">]</span>
+</span><span data-line="339">
+</span><span data-line="340">            <span class="c1"># if we have a custom path, use that instead</span>
+</span><span data-line="341">            <span class="c1"># right now this is the only handler override type we support</span>
+</span><span data-line="342">            <span class="k">if</span> <span class="s2">"path"</span> <span class="ow">in</span> <span class="n">env_config</span><span class="p">:</span>
+</span><span data-line="343">                <span class="n">handler_for_logger</span> <span class="o">=</span> <span class="n">_create_handler</span><span class="p">(</span>
+</span><span data-line="344">                    <span class="n">Path</span><span class="p">(</span><span class="n">env_config</span><span class="p">[</span><span class="s2">"path"</span><span class="p">]),</span> <span class="n">formatter</span><span class="p">,</span> <span class="n">enable_tee</span><span class="o">=</span><span class="n">enable_tee</span>
+</span><span data-line="345">                <span class="p">)</span>
+</span><span data-line="346">
+</span><span data-line="347">            <span class="c1"># if the level is set via dynamic config, always use that</span>
+</span><span data-line="348">            <span class="k">if</span> <span class="s2">"level"</span> <span class="ow">in</span> <span class="n">env_config</span><span class="p">:</span>
+</span><span data-line="349">                <span class="n">level_override</span> <span class="o">=</span> <span class="n">env_config</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span>
+</span><span data-line="350">
+</span><span data-line="351">        <span class="n">reset_stdlib_logger</span><span class="p">(</span>
+</span><span data-line="352">            <span class="n">logger_name</span><span class="p">,</span>
+</span><span data-line="353">            <span class="n">handler_for_logger</span><span class="p">,</span>
+</span><span data-line="354">            <span class="n">level_override</span> <span class="ow">or</span> <span class="n">global_log_level</span><span class="p">,</span>
+</span><span data-line="355">        <span class="p">)</span>
+</span><span data-line="356">
+</span><span data-line="357">    <span class="c1"># Handle any additional loggers defined in environment variables</span>
+</span><span data-line="358">    <span class="k">for</span> <span class="n">logger_name</span><span class="p">,</span> <span class="n">logger_config</span> <span class="ow">in</span> <span class="n">environment_logger_config</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span data-line="359">        <span class="c1"># skip if already configured via the above loop</span>
+</span><span data-line="360">        <span class="k">if</span> <span class="n">logger_name</span> <span class="ow">in</span> <span class="n">std_logging_configuration</span><span class="p">:</span>
+</span><span data-line="361">            <span class="k">continue</span>
 </span><span data-line="362">
-</span><span data-line="363">        <span class="k">if</span> <span class="s2">"path"</span> <span class="ow">in</span> <span class="n">logger_config</span><span class="p">:</span>
-</span><span data-line="364">            <span class="c1"># if we have a custom path, use that instead</span>
-</span><span data-line="365">            <span class="n">handler_for_logger</span> <span class="o">=</span> <span class="n">_create_handler</span><span class="p">(</span>
-</span><span data-line="366">                <span class="n">Path</span><span class="p">(</span><span class="n">logger_config</span><span class="p">[</span><span class="s2">"path"</span><span class="p">]),</span> <span class="n">formatter</span><span class="p">,</span> <span class="n">enable_tee</span><span class="o">=</span><span class="n">enable_tee</span>
-</span><span data-line="367">            <span class="p">)</span>
-</span><span data-line="368">
-</span><span data-line="369">        <span class="n">reset_stdlib_logger</span><span class="p">(</span>
-</span><span data-line="370">            <span class="n">logger_name</span><span class="p">,</span>
-</span><span data-line="371">            <span class="n">handler_for_logger</span><span class="p">,</span>
-</span><span data-line="372">            <span class="n">logger_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"level"</span><span class="p">,</span> <span class="n">global_log_level</span><span class="p">),</span>
-</span><span data-line="373">        <span class="p">)</span></div>
+</span><span data-line="363">        <span class="n">handler_for_logger</span> <span class="o">=</span> <span class="n">default_handler</span>
+</span><span data-line="364">
+</span><span data-line="365">        <span class="k">if</span> <span class="s2">"path"</span> <span class="ow">in</span> <span class="n">logger_config</span><span class="p">:</span>
+</span><span data-line="366">            <span class="c1"># if we have a custom path, use that instead</span>
+</span><span data-line="367">            <span class="n">handler_for_logger</span> <span class="o">=</span> <span class="n">_create_handler</span><span class="p">(</span>
+</span><span data-line="368">                <span class="n">Path</span><span class="p">(</span><span class="n">logger_config</span><span class="p">[</span><span class="s2">"path"</span><span class="p">]),</span> <span class="n">formatter</span><span class="p">,</span> <span class="n">enable_tee</span><span class="o">=</span><span class="n">enable_tee</span>
+</span><span data-line="369">            <span class="p">)</span>
+</span><span data-line="370">
+</span><span data-line="371">        <span class="n">reset_stdlib_logger</span><span class="p">(</span>
+</span><span data-line="372">            <span class="n">logger_name</span><span class="p">,</span>
+</span><span data-line="373">            <span class="n">handler_for_logger</span><span class="p">,</span>
+</span><span data-line="374">            <span class="n">logger_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"level"</span><span class="p">,</span> <span class="n">global_log_level</span><span class="p">),</span>
+</span><span data-line="375">        <span class="p">)</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
