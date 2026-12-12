@@ -24,7 +24,7 @@
 - [structlog_config.trace](autoapi/structlog_config/trace/index.html.md): Adds a TRACE log level to the standard logging module and structlog.
 - [structlog_config.version](autoapi/structlog_config/version/index.html.md): Version handling for structlog-config.
 - [structlog_config.warnings](autoapi/structlog_config/warnings/index.html.md): Warning setup functionality to redirect Python warnings to structlog.
-- [Changelog](changelog.html.md): &#42; py.typed for mypy (#158) (9f8dd04)
+- [Changelog](changelog.html.md): &#42; &#42;&#42;pytest:&#42;&#42; expose captured_logs fixture and stash artifact directory (ac3282d)
 
 ## Optional
 
