@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.16.0](https://github.com/iloveitaly/structlog-config/compare/v0.15.0...v0.16.0) (2026-12-11)
+
+
+### Features
+
+* **pytest:** expose captured_logs fixture and stash artifact directory ([ac3282d](https://github.com/iloveitaly/structlog-config/commit/ac3282df31ae0138dec882c5083d1f16fd8cf7cb))
+* **tee:** add context-scoped log teeing and capture ([#168](https://github.com/iloveitaly/structlog-config/issues/168)) ([66115f5](https://github.com/iloveitaly/structlog-config/commit/66115f5c6b1e01801b2ad1bd9a0556258ca04954))
+
+
+### Bug Fixes
+
+* redirect dbos logger to structlog ([5de95e3](https://github.com/iloveitaly/structlog-config/commit/5de95e3278d9e9ef35ce424ff0c44edeb12c8fb9))
+
+
+### Documentation
+
+* add Sphinx documentation infrastructure ([#170](https://github.com/iloveitaly/structlog-config/issues/170)) ([8e7e9ab](https://github.com/iloveitaly/structlog-config/commit/8e7e9ab15ae678d4fb60981377818d538f5cdfff))
+* clarify multiline docstring formatting rules ([240b208](https://github.com/iloveitaly/structlog-config/commit/240b2089783aa042f79728162907ef62eb21e454))
+* document how exception objects are rendered ([#172](https://github.com/iloveitaly/structlog-config/issues/172)) ([d216374](https://github.com/iloveitaly/structlog-config/commit/d216374caf5cb5e39911768de2ebec2a26451627))
+* exclude internal modules from api documentation ([7a292e7](https://github.com/iloveitaly/structlog-config/commit/7a292e7f0e43052924c399e38664bebc369a1f13))
+* simplify docstring spacing guideline in instructions ([3e2bd59](https://github.com/iloveitaly/structlog-config/commit/3e2bd59d9043f3bea2df04a4184f21f8242e2019))
+* update coding guidelines and commenting rules ([acbc738](https://github.com/iloveitaly/structlog-config/commit/acbc73814eebb91015fd923b78e871ab4e225b97))
+
 ## [0.15.0](https://github.com/iloveitaly/structlog-config/compare/v0.14.0...v0.15.0) (2026-08-25)
 
 
