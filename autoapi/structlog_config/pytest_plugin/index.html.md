@@ -24,6 +24,11 @@ Usage:
 : pytest –structlog-output=./test-output -s
 
 Options:
+: ```rst
+  --structlog-output=DIR  Enable output capture and write to DIR
+  <br/>
+  --structlog-persist-all  Keep passing-test artifacts for local debugging
+  ```
 
 Requirements:
 : - Must use -s (–capture=no) flag to disable pytest’s built-in capture

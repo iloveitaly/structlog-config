@@ -2,29 +2,28 @@
 
 > structlog-config: opinionated structlog defaults for development and production. JSON logging, stdlib redirection, context and teeing, pytest failure capture, and optional FastAPI access logs.
 
-
 2026, Michael Bianco
 
 ## Pages
 
-- [Home](index.html.md): &lt;div class="title-with-logo"&gt;
+- [Home](index.html.md): Get Started
 - [Opinionated Defaults for Structlog](getting-started.html.md): Release Notes
-- [Examples](examples.html.md): Canonical runnable examples live under &#96;examples/&#96; and are included here with &#96;literalinclude&#96; so th...
-- [API Reference](autoapi/index.html.md): This page contains auto-generated API reference documentation &lt;sup&gt;1&lt;/sup&gt;.
+- [Examples](examples.html.md): Canonical runnable examples live under examples/ and are included here with literalinclude so the do...
+- [API Reference](autoapi/index.html.md): This page contains auto-generated API reference documentation 1.
 - [structlog_config](autoapi/structlog_config/index.html.md): &#42; structlog_config.env_config
 - [structlog_config.env_config](autoapi/structlog_config/env_config/index.html.md): Configure custom logger behavior based on environment variables.
-- [structlog_config.factory](autoapi/structlog_config/factory/index.html.md): | &#96;LazyStream&#96;   | Defers resolution of sys.stdout/stderr to write time.   |
+- [structlog_config.factory](autoapi/structlog_config/factory/index.html.md): | LazyStream | Defers resolution of sys.stdout/stderr to write time. |
 - [structlog_config.fastapi_access_logger](autoapi/structlog_config/fastapi_access_logger/index.html.md): Requires fastapi and is not loaded by default since fastapi is not a default dependency.
-- [structlog_config.formatters](autoapi/structlog_config/formatters/index.html.md): | &#96;PathPrettifier&#96;    | A processor for printing paths.                                    |
-- [structlog_config.hook](autoapi/structlog_config/hook/index.html.md): | &#96;install_exception_hook&#96;(&#91;json_logger&#93;)   | from structlog-config: Install a sys.excepthook that l...
-- [structlog_config.levels](autoapi/structlog_config/levels/index.html.md): | &#96;get_environment_log_level_as_string&#96;() → str   |                                                 ...
+- [structlog_config.formatters](autoapi/structlog_config/formatters/index.html.md): | PathPrettifier | A processor for printing paths. |
+- [structlog_config.hook](autoapi/structlog_config/hook/index.html.md): | install_exception_hook(&#91;json_logger&#93;) | from structlog-config: Install a sys.excepthook that logs ...
+- [structlog_config.levels](autoapi/structlog_config/levels/index.html.md): | get_environment_log_level_as_string() → str | |
 - [structlog_config.pytest_plugin](autoapi/structlog_config/pytest_plugin/index.html.md): Pytest plugin for capturing test output to files on failure.
 - [structlog_config.stdlib_logging](autoapi/structlog_config/stdlib_logging/index.html.md): Redirect all stdlib loggers to use the structlog configuration.
 - [structlog_config.tee](autoapi/structlog_config/tee/index.html.md): Request-scoped and execution-context log teeing.
 - [structlog_config.trace](autoapi/structlog_config/trace/index.html.md): Adds a TRACE log level to the standard logging module and structlog.
 - [structlog_config.version](autoapi/structlog_config/version/index.html.md): Version handling for structlog-config.
 - [structlog_config.warnings](autoapi/structlog_config/warnings/index.html.md): Warning setup functionality to redirect Python warnings to structlog.
-- [Changelog](changelog.html.md): &#42; &#42;&#42;pytest:&#42;&#42; expose captured_logs fixture and stash artifact directory (ac3282d)
+- [Changelog](changelog.html.md): &#42; pytest: expose captured_logs fixture and stash artifact directory (ac3282d)
 
 ## Optional
 

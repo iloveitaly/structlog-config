@@ -20,7 +20,7 @@ Clear handlers from all existing loggers so they propagate to the root logger.
 This handles libraries like uvicorn/alembic/gunicorn that could install their own
 handlers before configure_logger() is called.
 
-### structlog_config.stdlib_logging.redirect_stdlib_loggers(json_logger: [bool](https://docs.python.org/3/builtins/functions.html#bool), logger_factory: Any = None, , enable_tee: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False)
+### structlog_config.stdlib_logging.redirect_stdlib_loggers(json_logger: [bool](https://docs.python.org/3/builtins/functions.html#bool), logger_factory: Any = None, `*`, enable_tee: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False)
 
 Redirect all standard logging module loggers to use the structlog configuration.
 

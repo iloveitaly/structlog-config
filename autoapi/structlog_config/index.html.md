@@ -77,7 +77,7 @@ Get a structlog logger with the same context alias methods as the logger returne
 
 This is useful in cases where you want to get a logger without configuring it (e.g. in libraries or in tests).
 
-### structlog_config.configure_logger(, json_logger: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, logger_factory=None, install_exception_hook: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, finalize_configuration: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, enable_tee: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [LoggerWithContext](#structlog_config.LoggerWithContext)
+### structlog_config.configure_logger(`*`, json_logger: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, logger_factory=None, install_exception_hook: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, finalize_configuration: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, enable_tee: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [LoggerWithContext](#structlog_config.LoggerWithContext)
 
 Create a structlog logger with some special additions:
 

@@ -26,7 +26,7 @@ exits even if a child task continues running.
 
 ## Module Contents
 
-### *class* structlog_config.tee.ScopeSink(file: [io.TextIOBase](https://docs.python.org/3/library/io.html#io.TextIOBase) | BinaryIO, , close_file: [bool](https://docs.python.org/3/builtins/functions.html#bool))
+### *class* structlog_config.tee.ScopeSink(file: [io.TextIOBase](https://docs.python.org/3/library/io.html#io.TextIOBase) | BinaryIO, `*`, close_file: [bool](https://docs.python.org/3/builtins/functions.html#bool))
 
 Tracks the capture destination for one with tee_logs(path): block.
 
