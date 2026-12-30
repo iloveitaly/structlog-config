@@ -23,6 +23,7 @@ from . import (
     trace,  # noqa: F401 (import has side effects for trace level setup)
 )
 from .constants import NO_COLOR, package_logger
+from ._log_capture import capture_event
 from .environments import is_pytest
 from .factory import get_logger_factory
 from .levels import get_environment_log_level_as_string
@@ -47,6 +48,7 @@ def log_processors_for_mode(json_logger: bool) -> list[structlog.types.Processor
     - If JSON, then structure exceptions as dicts and render as JSON
     - If not JSON, then use the ConsoleRenderer with a nice exception formatter.
     """
+
     if json_logger:
 
         def orjson_dumps_sorted(value, *args, **kwargs):
@@ -69,6 +71,8 @@ def log_processors_for_mode(json_logger: bool) -> list[structlog.types.Processor
             # In production, we keep rendering simple/short since Sentry handles the heavy lifting.
             # https://www.structlog.org/en/stable/exceptions.html
             ExceptionRenderer(exception_formatter),
+            # bound loggers retain this hook across reconfiguration; it is idle outside capture
+            capture_event,
             # in prod, we want logs to be rendered as JSON payloads
             structlog.processors.JSONRenderer(serializer=orjson_dumps_sorted),
         ]
@@ -81,6 +85,7 @@ def log_processors_for_mode(json_logger: bool) -> list[structlog.types.Processor
         exception_formatter = beautiful_traceback_exception_formatter
 
     return [
+        capture_event,
         structlog.dev.ConsoleRenderer(
             colors=not NO_COLOR,
             exception_formatter=exception_formatter,
@@ -94,6 +99,7 @@ def get_default_processors(json_logger: bool) -> list[structlog.types.Processor]
 
     This includes any "final" processors to render the log as json or not.
     """
+
     processors = [
         # although this is stdlib, it's needed, although I'm not sure entirely why
         structlog.stdlib.add_log_level,
@@ -124,18 +130,22 @@ class LoggerWithContext(FilteringBoundLogger, Protocol):
 
     def context(self, *args, **kwargs) -> _GeneratorContextManager[None, None, None]:
         "context manager to temporarily set and clear logging context"
+
         ...
 
     def local(self, *args, **kwargs) -> None:
         "set thread-local context"
+
         ...
 
     def clear(self) -> None:
         "clear thread-local context"
+
         ...
 
     def trace(self, *args, **kwargs) -> None:
         "trace level logging"
+
         ...
 
 
@@ -154,6 +164,7 @@ def get_logger(*args, **kwargs) -> LoggerWithContext:
 
     This is useful in cases where you want to get a logger without configuring it (e.g. in libraries or in tests).
     """
+
     log = structlog.get_logger(*args, **kwargs)
     log = add_simple_context_aliases(log)
     return log

@@ -308,6 +308,61 @@ pytest --structlog-output=./test-output -s -p no:logging
 
 While the plugin works without this flag, disabling pytest's logging capture ensures cleaner output and avoids any potential conflicts between the two capture mechanisms.
 
+### Assert Against Captured Logs
+
+The `captured_logs` fixture collects structured structlog records and provides an explicit assertion for unexpected log levels. Both in-process and subprocess collection work without `--structlog-output` or `-s`; when `--structlog-output -s` is enabled, subprocess capture shares the per-test artifact directory.
+
+Call `configure_logger()` before creating loggers or starting the fixture. For example, configure logging in `conftest.py`:
+
+```python
+from structlog_config import configure_logger
+
+
+def pytest_configure():
+    configure_logger()
+```
+
+```python
+from structlog_config import get_logger
+
+
+def test_operation(captured_logs):
+    log = get_logger()
+    log.warning("retry scheduled", component="upstream")
+    log.info("operation complete")
+
+    captured_logs.assert_no_logs_at_or_above(
+        "warning",
+        allow=[lambda record: record.event == "retry scheduled"],
+    )
+```
+
+The default threshold is `"error"`; level names are case-insensitive. Any matching `allow` predicate exempts a record. Requesting the fixture alone does not assert anything.
+
+Use `captured_logs.in_process`, `.subprocess`, or `.records` (both sources) to inspect records directly. Each record has `level`, `event`, `logger`, `timestamp`, `extra`, `source`, and `pid` fields. Known levels are uppercase; additional event fields are in `extra`.
+
+Capture runs while the fixture is active. Other fixtures that emit setup logs should depend on `captured_logs`. Assertions inspect records collected so far.
+
+#### Why Extend Structlog's Built-in Capture?
+
+[`structlog.testing.capture_logs()`](https://www.structlog.org/en/stable/testing.html) already collects event dictionaries suitable for level assertions and allow predicates. Our additional requirements are:
+
+| Requirement | Built-in `capture_logs()` | `captured_logs` |
+| --- | --- | --- |
+| Preserve normal log output | Suppresses captured events | Continues normal output |
+| Preserve configured enrichment and formatting | Replaces processors; selected enrichment must be supplied explicitly | Leaves the configured pipeline running |
+| Continue capture through `configure_logger()` calls | A replacement processor chain bypasses capture | Captures through reconfiguration |
+| Capture previously created loggers across reconfiguration | Changes the current processor list; older lists are unaffected | Supports loggers created by this package, including retained older instances |
+| Include subprocess logs in the same assertion | Captures only the current process | Reads subprocess JSON output files |
+
+A bound logger is a structlog instance holding context fields and a processor list. Existing instances retain that list when global configuration changes. The shared capture hook lets those instances use the active test collector without replacing their configuration. Registering a collector checks that the current processor list contains the hook; if missing, it logs an error, skips registration, and calling `assert_no_logs_at_or_above()` fails the test rather than silently passing. It does not modify that list. This check cannot validate older logger instances, so all loggers must be created after `configure_logger()` runs. On teardown, the fixture unregisters its collector without restoring stale logging configuration. Structlog's [capture implementation](https://www.structlog.org/en/stable/_modules/structlog/testing.html) instead temporarily modifies and restores the current processor list.
+
+#### Include Subprocess Logs
+
+Call [`configure_subprocess_capture()`](#subprocess-output-capture) and `configure_logger(json_logger=True)` with stdout output in the child process. `captured_logs` sets `STRUCTLOG_CAPTURE_DIR` to a temporary directory automatically in plain `pytest` runs, or shares the per-test artifact directory when `--structlog-output=./test-output -s` is enabled.
+
+Readback parses `subprocess-<pid>-stdout.txt` files and automatically re-reads them whenever files are added or modified (`.refresh()` remains available if needed). Blank lines are ignored. Non-JSON or non-object stdout lines are captured as `level="UNKNOWN"` subprocess records without stopping parsing of subsequent JSON records in the same file. Records with unknown levels are skipped by level assertions unless `include_unparseable=True`; allow predicates apply to those records too. Stderr files remain available as artifacts when `--structlog-output` is enabled, but are not included in these assertions.
+
 ### Output Structure
 
 Each failing test gets its own directory with separate files by default. When
